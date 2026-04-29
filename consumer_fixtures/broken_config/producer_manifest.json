@@ -1,0 +1,57 @@
+{
+  "producer_id": "ghost_producer",
+  "display_name": "",
+  "resolution": {
+    "total_signals": 5,
+    "resolved_signals": 2,
+    "unresolved_signals": 3,
+    "resolution_rate": 0.40,
+    "accuracy": {
+      "overall": 0.0,
+      "lower_ci": 0.0,
+      "upper_ci": 0.842,
+      "n": 2
+    },
+    "per_symbol": {},
+    "karma": {
+      "net": -0.50,
+      "direction": "NEGATIVE"
+    },
+    "base_rate": 0.0,
+    "symbol_coverage": []
+  },
+  "calibration": {
+    "ece": 0.45,
+    "mce": 0.60,
+    "brier_score": 0.48,
+    "reliability": 0.20,
+    "resolution": 0.001,
+    "verdict": "OVERCONFIDENT",
+    "trustworthy": false,
+    "confidence_quality": "POOR",
+    "populated_bins": 1,
+    "total_bins": 10,
+    "recalibration_method": "none"
+  },
+  "trust": {
+    "verdict": "AVOID",
+    "composite_trust_score": 0.18,
+    "grade": "F",
+    "dimensions": {
+      "operational_health": {"score": 0.10, "grade": "F", "weight": 0.25},
+      "proof_integrity": {"score": 0.05, "grade": "F", "weight": 0.25},
+      "schema_compliance": {"score": 0.40, "grade": "D", "weight": 0.15},
+      "consumption_track_record": {"score": 0.0, "grade": "F", "weight": 0.20},
+      "artifact_currency": {"score": 0.15, "grade": "F", "weight": 0.15}
+    },
+    "risk_factors": 8,
+    "risk_severities": {"HIGH": 5, "MEDIUM": 2, "LOW": 1}
+  },
+  "metadata": {
+    "first_signal": "2026-04-28T00:00:00Z",
+    "last_signal": "2026-04-28T12:00:00Z",
+    "days_active": 1,
+    "signal_cadence_hours": 6.0,
+    "protocol_version": "0.0.1"
+  }
+}

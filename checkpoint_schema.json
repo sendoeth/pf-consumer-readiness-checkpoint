@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://postfiat.org/schemas/consumer-readiness-checkpoint/v1.0.0",
+  "title": "Consumer Readiness Checkpoint Report",
+  "description": "Offline readiness report for prospective consumers evaluating Post Fiat producer integrations. Validates trust, backtest viability, calibration adequacy, monitoring wiring, configuration consistency, volume sufficiency, and proof freshness via 7 deterministic checks.",
+
+  "$defs": {
+
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+
+    "hex64": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+
+    "report_meta": {
+      "type": "object",
+      "required": ["report_id", "generated_at", "generator_version", "content_hash", "consumer_id", "offline_mode"],
+      "properties": {
+        "report_id": {
+          "type": "string",
+          "pattern": "^CRC-[A-F0-9]{12}$",
+          "description": "Unique report identifier (CRC- prefix + 12 hex chars from content hash)"
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "generator_version": { "$ref": "#/$defs/semver" },
+        "content_hash": { "$ref": "#/$defs/hex64" },
+        "consumer_id": { "type": "string", "minLength": 1 },
+        "offline_mode": { "type": "boolean", "const": true }
+      },
+      "additionalProperties": false
+    },
+
+    "source_artifact": {
+      "type": "object",
+      "required": ["name", "path", "content_hash"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "content_hash": { "$ref": "#/$defs/hex64" }
+      },
+      "additionalProperties": false
+    },
+
+    "consumer_config_summary": {
+      "type": "object",
+      "required": ["consumer_id", "integration_mode", "risk_tolerance", "target_producers", "symbol_filter", "confidence_floor", "max_position_pct"],
+      "properties": {
+        "consumer_id": { "type": "string", "minLength": 1 },
+        "integration_mode": {
+          "type": "string",
+          "enum": ["MANUAL", "SEMI_AUTOMATED", "AUTOMATED"]
+        },
+        "risk_tolerance": {
+          "type": "string",
+          "enum": ["CONSERVATIVE", "MODERATE", "AGGRESSIVE"]
+        },
+        "target_producers": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "symbol_filter": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "confidence_floor": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "max_position_pct": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "check_item": {
+      "type": "object",
+      "required": ["check_id", "passed", "detail"],
+      "properties": {
+        "check_id": { "type": "string", "minLength": 1 },
+        "passed": { "type": "boolean" },
+        "detail": { "type": "string" },
+        "remediation": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+
+    "check_result": {
+      "type": "object",
+      "required": ["check_id", "check_name", "verdict", "hard_gate", "score", "weight", "checks", "summary"],
+      "properties": {
+        "check_id": { "type": "string", "pattern": "^C0[1-7]$" },
+        "check_name": { "type": "string", "minLength": 1 },
+        "verdict": { "type": "string", "enum": ["PASS", "WARN", "FAIL"] },
+        "hard_gate": { "type": "boolean" },
+        "score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "weight": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "checks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/check_item" },
+          "minItems": 1
+        },
+        "summary": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+
+    "readiness_summary": {
+      "type": "object",
+      "required": ["overall_verdict", "overall_score", "grade", "checks_passed", "checks_warned", "checks_failed", "hard_gate_triggered", "blockers", "warnings"],
+      "properties": {
+        "overall_verdict": { "type": "string", "enum": ["READY", "READY_WITH_WARNINGS", "NOT_READY"] },
+        "overall_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "grade": { "type": "string", "enum": ["A", "B", "C", "D", "F"] },
+        "checks_passed": { "type": "integer", "minimum": 0 },
+        "checks_warned": { "type": "integer", "minimum": 0 },
+        "checks_failed": { "type": "integer", "minimum": 0 },
+        "hard_gate_triggered": { "type": "boolean" },
+        "blockers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/blocker_item" }
+        },
+        "warnings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/blocker_item" }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "blocker_item": {
+      "type": "object",
+      "required": ["check_id", "description", "remediation"],
+      "properties": {
+        "check_id": { "type": "string" },
+        "description": { "type": "string" },
+        "remediation": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+
+    "monitoring_gap": {
+      "type": "object",
+      "required": ["field", "configured", "recommended", "severity", "remediation"],
+      "properties": {
+        "field": { "type": "string", "minLength": 1 },
+        "configured": { "type": ["number", "string", "null"] },
+        "recommended": { "type": ["number", "string"] },
+        "severity": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "remediation": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+
+    "monitoring_thresholds": {
+      "type": "object",
+      "required": ["recommended", "configured", "gaps"],
+      "properties": {
+        "recommended": {
+          "type": "object",
+          "required": ["accuracy_alert_threshold", "brier_alert_threshold", "drift_check_hours", "freshness_max_hours", "position_size_limit", "confidence_floor", "escalation_triggers", "review_cadence_days"],
+          "properties": {
+            "accuracy_alert_threshold": { "type": "number" },
+            "brier_alert_threshold": { "type": "number" },
+            "drift_check_hours": { "type": "number" },
+            "freshness_max_hours": { "type": "number" },
+            "position_size_limit": { "type": "number" },
+            "confidence_floor": { "type": "number" },
+            "escalation_triggers": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "review_cadence_days": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "configured": {
+          "type": "object"
+        },
+        "gaps": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/monitoring_gap" }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "producer_summary": {
+      "type": "object",
+      "required": ["producer_id", "trust_verdict", "trust_score", "accuracy", "brier_score", "symbols_matched", "symbols_missing", "integration_safe", "caveats"],
+      "properties": {
+        "producer_id": { "type": "string", "minLength": 1 },
+        "trust_verdict": { "type": "string", "minLength": 1 },
+        "trust_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "accuracy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "brier_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "symbols_matched": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "symbols_missing": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "integration_safe": { "type": "boolean" },
+        "caveats": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "artifact_hash": {
+      "type": "object",
+      "required": ["name", "hash"],
+      "properties": {
+        "name": { "type": "string" },
+        "hash": { "$ref": "#/$defs/hex64" }
+      },
+      "additionalProperties": false
+    },
+
+    "hash_chain": {
+      "type": "object",
+      "required": ["algorithm", "report_hash", "previous_report_hash", "chain_length", "artifact_hashes"],
+      "properties": {
+        "algorithm": { "type": "string", "const": "SHA-256" },
+        "report_hash": { "$ref": "#/$defs/hex64" },
+        "previous_report_hash": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "chain_length": { "type": "integer", "minimum": 1 },
+        "artifact_hashes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/artifact_hash" }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "limitation": {
+      "type": "object",
+      "required": ["id", "description", "bias_direction", "bias_magnitude"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^L[0-9]{2}_[A-Z_]+$" },
+        "description": { "type": "string", "minLength": 10 },
+        "bias_direction": {
+          "type": "string",
+          "enum": ["OVERSTATED_READINESS", "UNDERSTATED_RISK", "INDETERMINATE"]
+        },
+        "bias_magnitude": {
+          "type": "string",
+          "enum": ["LOW", "MODERATE", "HIGH"]
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "per_producer_summary": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/producer_summary" },
+      "minItems": 1
+    }
+  },
+
+  "type": "object",
+  "required": ["schema_version", "meta", "source_artifacts", "consumer_config_summary", "checks", "readiness_summary", "monitoring_thresholds", "per_producer_summary", "hash_chain", "limitations"],
+  "properties": {
+    "schema_version": { "$ref": "#/$defs/semver" },
+    "meta": { "$ref": "#/$defs/report_meta" },
+    "source_artifacts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source_artifact" },
+      "minItems": 1
+    },
+    "consumer_config_summary": { "$ref": "#/$defs/consumer_config_summary" },
+    "checks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/check_result" },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "readiness_summary": { "$ref": "#/$defs/readiness_summary" },
+    "monitoring_thresholds": { "$ref": "#/$defs/monitoring_thresholds" },
+    "per_producer_summary": { "$ref": "#/$defs/per_producer_summary" },
+    "hash_chain": { "$ref": "#/$defs/hash_chain" },
+    "limitations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/limitation" },
+      "minItems": 6
+    }
+  },
+  "additionalProperties": false
+}

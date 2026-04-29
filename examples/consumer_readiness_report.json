@@ -1,0 +1,572 @@
+{
+  "checks": [
+    {
+      "check_id": "C01",
+      "check_name": "Trust Pre-Check",
+      "checks": [
+        {
+          "check_id": "producer_trust_available",
+          "detail": "All target producers have trust data.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "trust_verdict_acceptable",
+          "detail": "No producers have AVOID verdict.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "trust_score_vs_risk_tolerance",
+          "detail": "All producers meet MODERATE trust threshold (0.55).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "risk_factor_assessment",
+          "detail": "Risk factors: 6 total (2 HIGH). Excessive.",
+          "passed": false,
+          "remediation": "Producer has 6 risk factors (2 HIGH severity). Review risk details and consider waiting for mitigation."
+        },
+        {
+          "check_id": "trust_grade_minimum",
+          "detail": "Worst trust grade: C (D or better required).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "trust_dimension_coverage",
+          "detail": "All 5 trust dimensions present for all producers.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "per_producer_verdict",
+          "detail": "Per-producer: 'sendoeth': ADOPT_WITH_CAVEATS (score=0.625)",
+          "passed": true,
+          "remediation": null
+        }
+      ],
+      "hard_gate": true,
+      "score": 0.8571,
+      "summary": "Trust Pre-Check: WARN (6/7 checks passed)",
+      "verdict": "WARN",
+      "weight": 0.2
+    },
+    {
+      "check_id": "C02",
+      "check_name": "Backtest Viability",
+      "checks": [
+        {
+          "check_id": "resolved_signal_count",
+          "detail": "[sendoeth] Resolved signals: 2128 (>=500).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "resolution_rate",
+          "detail": "[sendoeth] Resolution rate: 85.4% (>=80%).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "accuracy_above_baseline",
+          "detail": "[sendoeth] Accuracy 0.5146 > 0.50 but CI [0.4967, 0.5324] includes 0.50 \u2014 edge not statistically significant.",
+          "passed": false,
+          "remediation": "Accuracy above 0.50 but confidence interval includes random chance. Wait for more signals to narrow CI."
+        },
+        {
+          "check_id": "accuracy_above_consumer_floor",
+          "detail": "[sendoeth] Accuracy 0.5146 >= consumer floor 0.48.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "symbol_coverage_match",
+          "detail": "[sendoeth] Covers all filtered symbols: ['BTC', 'ETH', 'SOL', 'LINK'].",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "days_active_minimum",
+          "detail": "[sendoeth] Days active: 39 (>=30).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "karma_direction",
+          "detail": "[sendoeth] Karma direction: POSITIVE.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "per_symbol_accuracy",
+          "detail": "[sendoeth] Per-symbol accuracy data available for all filtered symbols.",
+          "passed": true,
+          "remediation": null
+        }
+      ],
+      "hard_gate": false,
+      "score": 0.875,
+      "summary": "Backtest Viability: WARN (7/8 checks passed)",
+      "verdict": "WARN",
+      "weight": 0.15
+    },
+    {
+      "check_id": "C03",
+      "check_name": "Calibration Adequacy",
+      "checks": [
+        {
+          "check_id": "ece_threshold",
+          "detail": "[sendoeth] ECE = 0.008156 (<=0.05, excellent).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "brier_score_threshold",
+          "detail": "[sendoeth] Brier = 0.2490 (<=0.25, good).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "calibration_verdict",
+          "detail": "[sendoeth] Calibration verdict: UNDIFFERENTIATED (acceptable).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "confidence_quality",
+          "detail": "[sendoeth] Confidence quality: EXCELLENT.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "populated_bins_minimum",
+          "detail": "[sendoeth] Populated bins: 3 (>=3, minimal spread).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "reliability_metric",
+          "detail": "[sendoeth] Reliability = 0.000074 (<=0.005, excellent).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "recalibration_available",
+          "detail": "[sendoeth] Recalibration method: isotonic.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "calibration_trustworthy",
+          "detail": "[sendoeth] Calibration trustworthy: True.",
+          "passed": true,
+          "remediation": null
+        }
+      ],
+      "hard_gate": false,
+      "score": 1.0,
+      "summary": "Calibration Adequacy: PASS (8/8 checks passed)",
+      "verdict": "PASS",
+      "weight": 0.15
+    },
+    {
+      "check_id": "C04",
+      "check_name": "Monitoring Wiring",
+      "checks": [
+        {
+          "check_id": "alert_channels_configured",
+          "detail": "Alert channels: ['webhook'].",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "drift_check_interval_reasonable",
+          "detail": "Drift check interval: 6h (<=12h, good).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "freshness_threshold_set",
+          "detail": "Freshness max: 24h (within 7d limit).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "accuracy_floor_reasonable",
+          "detail": "Accuracy floor: 0.48 (reasonable).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "escalation_policy_valid",
+          "detail": "Escalation policy: AUTO_PAUSE_ON_DEGRADED (valid).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "escalation_matches_risk",
+          "detail": "Escalation 'AUTO_PAUSE_ON_DEGRADED' aligns with MODERATE risk tolerance.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "monitoring_thresholds_complete",
+          "detail": "All 4 monitoring fields present and valid.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "confidence_floor_set",
+          "detail": "Confidence floor: 0.5.",
+          "passed": true,
+          "remediation": null
+        }
+      ],
+      "hard_gate": false,
+      "score": 1.0,
+      "summary": "Monitoring Wiring: PASS (8/8 checks passed)",
+      "verdict": "PASS",
+      "weight": 0.15
+    },
+    {
+      "check_id": "C05",
+      "check_name": "Configuration Consistency",
+      "checks": [
+        {
+          "check_id": "consumer_id_present",
+          "detail": "Consumer ID: 'quant_desk_alpha'.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "integration_mode_valid",
+          "detail": "Integration mode: AUTOMATED (valid).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "risk_tolerance_valid",
+          "detail": "Risk tolerance: MODERATE (valid).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "confidence_floor_bounded",
+          "detail": "Confidence floor: 0.5 (in [0.0, 1.0]).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "max_position_bounded",
+          "detail": "Max position: 0.1 (in (0.0, 1.0]).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "symbol_filter_populated",
+          "detail": "Symbol filter: ['BTC', 'ETH', 'SOL', 'LINK'] (4 symbols).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "protocol_version_semver",
+          "detail": "Protocol version: 1.0.0 (valid semver).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "target_producers_non_empty",
+          "detail": "Target producers: ['sendoeth'] (1).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "risk_monitoring_alignment",
+          "detail": "MODERATE monitoring: drift 6h (aligned).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "position_risk_alignment",
+          "detail": "MODERATE max_position: 0.1 (<=0.15).",
+          "passed": true,
+          "remediation": null
+        }
+      ],
+      "hard_gate": false,
+      "score": 1.0,
+      "summary": "Configuration Consistency: PASS (10/10 checks passed)",
+      "verdict": "PASS",
+      "weight": 0.15
+    },
+    {
+      "check_id": "C06",
+      "check_name": "Volume Sufficiency",
+      "checks": [
+        {
+          "check_id": "total_signals_minimum",
+          "detail": "[sendoeth] Total signals: 2492 (>=500).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "signals_per_symbol_minimum",
+          "detail": "[sendoeth] Per-symbol volume adequate for all filtered symbols.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "signal_cadence_adequate",
+          "detail": "[sendoeth] Signal cadence: 0.25h (adequate for AUTOMATED mode).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "resolution_rate_adequate",
+          "detail": "[sendoeth] Resolution rate: 85.4% (>=70%).",
+          "passed": true,
+          "remediation": null
+        }
+      ],
+      "hard_gate": false,
+      "score": 1.0,
+      "summary": "Volume Sufficiency: PASS (4/4 checks passed)",
+      "verdict": "PASS",
+      "weight": 0.1
+    },
+    {
+      "check_id": "C07",
+      "check_name": "Proof Freshness",
+      "checks": [
+        {
+          "check_id": "proof_surface_available",
+          "detail": "[sendoeth] Trust data or metadata present.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "days_since_last_signal",
+          "detail": "[sendoeth] Last signal 2.5 days ago (<=3d, fresh).",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "drift_status_acceptable",
+          "detail": "[sendoeth] No explicit drift_status. Inferred from trust score 0.625: acceptable.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "proof_hash_present",
+          "detail": "[sendoeth] Proof surface hash: 4d4141e.",
+          "passed": true,
+          "remediation": null
+        },
+        {
+          "check_id": "metadata_complete",
+          "detail": "[sendoeth] Metadata complete: first_signal=YES, last_signal=YES, days_active=YES.",
+          "passed": true,
+          "remediation": null
+        }
+      ],
+      "hard_gate": false,
+      "score": 1.0,
+      "summary": "Proof Freshness: PASS (5/5 checks passed)",
+      "verdict": "PASS",
+      "weight": 0.1
+    }
+  ],
+  "consumer_config_summary": {
+    "confidence_floor": 0.5,
+    "consumer_id": "quant_desk_alpha",
+    "integration_mode": "AUTOMATED",
+    "max_position_pct": 0.1,
+    "risk_tolerance": "MODERATE",
+    "symbol_filter": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "LINK"
+    ],
+    "target_producers": [
+      "sendoeth"
+    ]
+  },
+  "hash_chain": {
+    "algorithm": "SHA-256",
+    "artifact_hashes": [
+      {
+        "hash": "329779364180245007f28c7b8fac0f2df1d74fff875b8d9be93ca57b0039d5f4",
+        "name": "consumer_config"
+      },
+      {
+        "hash": "7354bfec5785f10c3edd06c74e1166eb5bf049b5d7c4aa092065c253d8d56f68",
+        "name": "producer_manifest_sendoeth"
+      }
+    ],
+    "chain_length": 1,
+    "previous_report_hash": null,
+    "report_hash": "396c9ff98751430ae97a9a0284cb5e195c6a339dd4563aa2734ed67ca72918dd"
+  },
+  "limitations": [
+    {
+      "bias_direction": "OVERSTATED_READINESS",
+      "bias_magnitude": "MODERATE",
+      "description": "No live connectivity tested. Producer endpoint availability, latency, and rate limits not verified.",
+      "id": "L01_OFFLINE_ONLY"
+    },
+    {
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "MODERATE",
+      "description": "Snapshot evaluation. Producer metrics may improve or degrade after this report.",
+      "id": "L02_POINT_IN_TIME"
+    },
+    {
+      "bias_direction": "UNDERSTATED_RISK",
+      "bias_magnitude": "LOW",
+      "description": "Evaluates each producer independently. Cross-producer correlation and concentration risk not assessed.",
+      "id": "L03_SINGLE_PRODUCER_FOCUS"
+    },
+    {
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "LOW",
+      "description": "PASS/WARN/FAIL thresholds are derived from network conventions, not calibrated per-consumer.",
+      "id": "L04_THRESHOLD_SENSITIVITY"
+    },
+    {
+      "bias_direction": "OVERSTATED_READINESS",
+      "bias_magnitude": "MODERATE",
+      "description": "Validates monitoring configuration, not that monitoring infrastructure is operational.",
+      "id": "L05_MONITORING_CONFIG_ONLY"
+    },
+    {
+      "bias_direction": "OVERSTATED_READINESS",
+      "bias_magnitude": "LOW",
+      "description": "Backtest viability uses historical metrics. Forward performance may differ significantly.",
+      "id": "L06_BACKTEST_NOT_FORWARD"
+    },
+    {
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "LOW",
+      "description": "Risk tolerance to threshold mapping uses conservative defaults. Consumers may have domain-specific requirements.",
+      "id": "L07_RISK_TOLERANCE_MAPPING"
+    },
+    {
+      "bias_direction": "UNDERSTATED_RISK",
+      "bias_magnitude": "LOW",
+      "description": "Calibration metrics reflect historical windows. Recent calibration drift may not be captured.",
+      "id": "L08_CALIBRATION_LAG"
+    }
+  ],
+  "meta": {
+    "consumer_id": "quant_desk_alpha",
+    "content_hash": "dccb57f15602de3a8b3775ecff8ba885ccef426c4b548900abf29e5bb42a5fba",
+    "generated_at": "2026-04-29T12:19:08Z",
+    "generator_version": "1.0.0",
+    "offline_mode": true,
+    "report_id": "CRC-DCCB57F15602"
+  },
+  "monitoring_thresholds": {
+    "configured": {
+      "accuracy_floor": 0.48,
+      "alert_channels": [
+        "webhook"
+      ],
+      "confidence_floor": 0.5,
+      "drift_check_interval_hours": 6,
+      "escalation_policy": "AUTO_PAUSE_ON_DEGRADED",
+      "freshness_max_hours": 24,
+      "max_position_pct": 0.1
+    },
+    "gaps": [
+      {
+        "configured": 0.1,
+        "field": "max_position_pct",
+        "recommended": 0.0146,
+        "remediation": "Reduce max_position_pct from 0.1 to 0.0146 based on producer edge and MODERATE risk tolerance.",
+        "severity": "MEDIUM"
+      },
+      {
+        "configured": 0.5,
+        "field": "confidence_floor",
+        "recommended": 0.7,
+        "remediation": "Raise confidence_floor from 0.5 to 0.7 based on producer calibration data.",
+        "severity": "LOW"
+      }
+    ],
+    "recommended": {
+      "accuracy_alert_threshold": 0.461,
+      "brier_alert_threshold": 0.269,
+      "confidence_floor": 0.7,
+      "drift_check_hours": 12,
+      "escalation_triggers": [
+        "trust_score_below_0.40",
+        "drift_DEGRADED",
+        "accuracy_below_floor"
+      ],
+      "freshness_max_hours": 24,
+      "position_size_limit": 0.0146,
+      "review_cadence_days": 14
+    }
+  },
+  "per_producer_summary": [
+    {
+      "accuracy": 0.5146,
+      "brier_score": 0.24898,
+      "caveats": [
+        "trust score C grade",
+        "proof_integrity dimension F",
+        "calibration undifferentiated",
+        "marginal accuracy 0.5146"
+      ],
+      "integration_safe": true,
+      "producer_id": "sendoeth",
+      "symbols_matched": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "LINK"
+      ],
+      "symbols_missing": [],
+      "trust_score": 0.624588,
+      "trust_verdict": "ADOPT_WITH_CAVEATS"
+    }
+  ],
+  "readiness_summary": {
+    "blockers": [],
+    "checks_failed": 0,
+    "checks_passed": 5,
+    "checks_warned": 2,
+    "grade": "A",
+    "hard_gate_triggered": false,
+    "overall_score": 0.86,
+    "overall_verdict": "READY",
+    "warnings": [
+      {
+        "check_id": "C01",
+        "description": "Trust Pre-Check: WARN (6/7 checks passed)",
+        "remediation": "Producer has 6 risk factors (2 HIGH severity). Review risk details and consider waiting for mitigation."
+      },
+      {
+        "check_id": "C02",
+        "description": "Backtest Viability: WARN (7/8 checks passed)",
+        "remediation": "Accuracy above 0.50 but confidence interval includes random chance. Wait for more signals to narrow CI."
+      }
+    ]
+  },
+  "schema_version": "1.0.0",
+  "source_artifacts": [
+    {
+      "content_hash": "329779364180245007f28c7b8fac0f2df1d74fff875b8d9be93ca57b0039d5f4",
+      "name": "consumer_config",
+      "path": "consumer_fixtures/healthy_config/consumer_config.json"
+    },
+    {
+      "content_hash": "7354bfec5785f10c3edd06c74e1166eb5bf049b5d7c4aa092065c253d8d56f68",
+      "name": "producer_manifest_sendoeth",
+      "path": "consumer_fixtures/healthy_config/producer_manifest.json"
+    }
+  ]
+}

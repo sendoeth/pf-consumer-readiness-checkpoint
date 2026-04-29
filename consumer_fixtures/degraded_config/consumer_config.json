@@ -1,0 +1,18 @@
+{
+  "consumer_id": "cautious_fund_beta",
+  "display_name": "Cautious Fund Beta",
+  "integration_mode": "SEMI_AUTOMATED",
+  "risk_tolerance": "CONSERVATIVE",
+  "target_producers": ["new_producer"],
+  "symbol_filter": ["BTC", "ETH"],
+  "confidence_floor": 0.55,
+  "max_position_pct": 0.05,
+  "monitoring_preferences": {
+    "alert_channels": [],
+    "drift_check_interval_hours": 48,
+    "freshness_max_hours": 168,
+    "accuracy_floor": 0.50,
+    "escalation_policy": "MANUAL_REVIEW"
+  },
+  "protocol_version": "1.0.0"
+}

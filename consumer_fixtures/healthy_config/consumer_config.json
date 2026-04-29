@@ -1,0 +1,18 @@
+{
+  "consumer_id": "quant_desk_alpha",
+  "display_name": "Quant Desk Alpha — Crypto Signal Consumer",
+  "integration_mode": "AUTOMATED",
+  "risk_tolerance": "MODERATE",
+  "target_producers": ["sendoeth"],
+  "symbol_filter": ["BTC", "ETH", "SOL", "LINK"],
+  "confidence_floor": 0.50,
+  "max_position_pct": 0.10,
+  "monitoring_preferences": {
+    "alert_channels": ["webhook"],
+    "drift_check_interval_hours": 6,
+    "freshness_max_hours": 24,
+    "accuracy_floor": 0.48,
+    "escalation_policy": "AUTO_PAUSE_ON_DEGRADED"
+  },
+  "protocol_version": "1.0.0"
+}

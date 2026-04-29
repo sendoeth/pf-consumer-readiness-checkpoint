@@ -1,0 +1,18 @@
+{
+  "consumer_id": "",
+  "display_name": "Broken Consumer Config",
+  "integration_mode": "UNKNOWN_MODE",
+  "risk_tolerance": "EXTREME",
+  "target_producers": ["ghost_producer"],
+  "symbol_filter": [],
+  "confidence_floor": -0.5,
+  "max_position_pct": 2.5,
+  "monitoring_preferences": {
+    "alert_channels": [],
+    "drift_check_interval_hours": 0,
+    "freshness_max_hours": 0,
+    "accuracy_floor": -1.0,
+    "escalation_policy": ""
+  },
+  "protocol_version": "0.0.1"
+}
